@@ -952,7 +952,7 @@ func (s *BrowserService) handleTree(w http.ResponseWriter, req *http.Request) {
 		func(r rune) bool { return r == '/' }) {
 		pathComponent, ok := path.NewComponent(component)
 		if !ok {
-			s.renderError(w, status.Errorf(codes.InvalidArgument, "Path contains invalid component %#v"))
+			s.renderError(w, status.Errorf(codes.InvalidArgument, "Path contains invalid component %#v", component))
 			return
 		}
 		bbClientdPath = bbClientdPath.Append(pathComponent)
@@ -995,7 +995,7 @@ func (s *BrowserService) handleTree(w http.ResponseWriter, req *http.Request) {
 			func(ctx context.Context, directoryDigest digest.Digest) (*remoteexecution.Directory, error) {
 				childDirectory, ok := children[directoryDigest.GetKey(digest.KeyWithoutInstance)]
 				if !ok {
-					return nil, errors.New("Failed to find child node in tree")
+					return nil, errors.New("failed to find child node in tree")
 				}
 				return childDirectory, nil
 			})
